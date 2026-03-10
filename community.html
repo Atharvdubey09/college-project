@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoPulse | Community Reports</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Icons (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="logo">
+          <i class="ph-fill ph-leaf"></i>
+          Eco<span>Pulse</span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-external">Mumbai News</a>
+          <a href="community.html" class="active nav-external">Community</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            class="btn btn-outline"
+            id="btn-search"
+            style="padding: 0.5rem 1rem"
+          >
+            <i class="ph ph-magnifying-glass"></i>
+          </button>
+          <button class="btn btn-outline" id="btn-add-article">
+            <i class="ph ph-plus"></i> Add Article
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="container mt-5 mb-5">
+        <div class="feed-header">
+          <h2>Local Community Reports (Mumbai)</h2>
+          <p style="color: var(--clr-text-muted)">
+            News submitted directly by environmental volunteers and residents.
+          </p>
+        </div>
+
+        <div class="articles-grid" id="community-articles-container">
+          <!-- Javascript will inject community articles here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo footer-logo">
+            <i class="ph-fill ph-leaf"></i>
+            Eco<span>Pulse</span>
+          </a>
+          <p>Dedicated to local Mumbai environmental transparency.</p>
+        </div>
+      </div>
+      <div class="footer-bottom container">
+        <p>
+          &copy; 2026 EcoPulse Media. Owner & Creator: Atharv Dubey. All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Add Article Modal -->
+    <div class="modal-overlay" id="add-article-modal">
+      <div class="modal-content glass-panel">
+        <div class="modal-header">
+          <h2>Submit Local News</h2>
+          <button class="close-modal-btn" aria-label="Close modal">
+            <i class="ph ph-x"></i>
+          </button>
+        </div>
+        <form id="add-article-form" class="modal-form">
+          <div class="form-group">
+            <label for="article-title">Headline / Title</label>
+            <input
+              type="text"
+              id="article-title"
+              required
+              placeholder="Enter news headline..."
+            />
+          </div>
+          <div class="form-group">
+            <label for="article-category">Category</label>
+            <select id="article-category" required>
+              <option value="climate">Climate</option>
+              <option value="wildlife">Wildlife</option>
+              <option value="technology">Green Tech</option>
+              <option value="policy">Policy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="article-image">Image URL (Optional)</label>
+            <input
+              type="url"
+              id="article-image"
+              placeholder="https://example.com/image.jpg"
+            />
+          </div>
+          <div class="form-group">
+            <label for="article-content">Description</label>
+            <textarea
+              id="article-content"
+              rows="4"
+              required
+              placeholder="Write a brief description..."
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            Post Article
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="modal-overlay" id="search-modal">
+      <div class="modal-content glass-panel" style="max-width: 600px">
+        <div class="modal-header">
+          <h2>Search Mumbai Locations</h2>
+          <button
+            class="close-modal-btn"
+            id="close-search-modal"
+            aria-label="Close modal"
+          >
+            <i class="ph ph-x"></i>
+          </button>
+        </div>
+        <div class="form-group" style="position: relative">
+          <input
+            type="text"
+            id="location-search-input"
+            placeholder="Type a Mumbai area (e.g., Andheri, Bandra)..."
+            style="
+              width: 100%;
+              padding: 1rem;
+              border-radius: var(--radius-sm);
+              border: 2px solid var(--clr-surface);
+              font-size: 1.1rem;
+              outline: none;
+              transition: border-color var(--transition-fast);
+            "
+          />
+          <i
+            class="ph ph-magnifying-glass"
+            style="
+              position: absolute;
+              right: 1rem;
+              top: 1.25rem;
+              font-size: 1.25rem;
+              color: var(--clr-text-muted);
+            "
+          ></i>
+        </div>
+        <div
+          class="search-results-container"
+          style="margin-top: 1rem; max-height: 300px; overflow-y: auto"
+        >
+          <ul
+            id="search-results-list"
+            style="
+              list-style: none;
+              padding: 0;
+              display: flex;
+              flex-direction: column;
+              gap: 0.5rem;
+            "
+          >
+            <!-- JS will inject location results here -->
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

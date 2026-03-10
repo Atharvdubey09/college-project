@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoPulse | Detailed Article</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .article-hero {
+        position: relative;
+        padding: 8rem 0 4rem;
+        min-height: 50vh;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .article-hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        z-index: -1;
+      }
+
+      .article-header-content {
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        padding: 3rem;
+        border-radius: var(--radius-lg);
+        max-width: 800px;
+      }
+
+      .article-body-content {
+        max-width: 800px;
+        margin: 0 auto;
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: var(--clr-text-base);
+        padding: 2rem 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="logo">
+          <i class="ph-fill ph-leaf"></i>
+          Eco<span>Pulse</span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-external">Go Back</a>
+        </nav>
+        <div class="nav-actions"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="article-hero" id="article-hero">
+        <div
+          class="article-hero-bg"
+          id="article-bg"
+          style="
+            background-image: linear-gradient(
+              rgba(0, 0, 0, 0.3),
+              rgba(0, 0, 0, 0.7)
+            );
+          "
+        ></div>
+        <div class="container">
+          <div class="article-header-content fade-in" id="article-heading">
+            <span class="badge category-badge climate" id="article-badge"
+              >Loading...</span
+            >
+            <h1 class="hero-title mt-4" id="article-title">
+              Loading Article...
+            </h1>
+            <div class="hero-meta mt-4">
+              <span id="article-date"><i class="ph ph-clock"></i> ...</span>
+              <span id="article-author"><i class="ph ph-user"></i> ...</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="container mt-5 mb-5 fade-in"
+        style="animation-delay: 0.2s"
+      >
+        <div class="article-body-content" id="article-content">
+          <p>Retrieving article details...</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo footer-logo">
+            <i class="ph-fill ph-leaf"></i>
+            Eco<span>Pulse</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom container">
+        <p>
+          &copy; 2026 EcoPulse Media. Owner & Creator: Atharv Dubey. All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const articleId = params.get("id");
+        const sourceKey = params.get("source") || "mumbaiNews"; // 'mumbaiNews' or 'communityNews'
+
+        if (!articleId) {
+          document.getElementById("article-content").innerHTML =
+            '<p style="color:red">Error: No Article ID found in URL. Please go back.</p>';
+          return;
+        }
+
+        // Retrieve from specific storage to show full details
+        const storedArticles = JSON.parse(
+          localStorage.getItem(sourceKey) || "[]",
+        );
+        const article = storedArticles.find((a) => a.id === articleId);
+
+        if (article) {
+          const badge = document.getElementById("article-badge");
+          badge.textContent = article.category || "News";
+
+          document.getElementById("article-title").textContent = article.title;
+
+          const dateStr = new Date(article.publishedAt).toLocaleDateString(
+            "en-US",
+            { month: "long", day: "numeric", year: "numeric" },
+          );
+          document.getElementById("article-date").innerHTML =
+            `<i class="ph ph-calendar-blank"></i> ${dateStr}`;
+          document.getElementById("article-author").innerHTML =
+            `<i class="ph ph-user"></i> ${article.source?.name || "Local Content"}`;
+
+          const img = new Image();
+          img.src =
+            article.image ||
+            "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80";
+          img.onload = () => {
+            document.getElementById("article-bg").style.backgroundImage =
+              `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('${img.src}')`;
+          };
+          img.onerror = () => {
+            document.getElementById("article-bg").style.backgroundImage =
+              `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')`;
+          };
+
+          // Fill content
+          // Real content sometimes cut off from APIs. Defaulting to description + dummy large text if empty.
+          const longFormContent =
+            article.content ||
+            article.description ||
+            "Detailed analysis coming soon.";
+
+          document.getElementById("article-content").innerHTML = `
+                    <p><strong>${article.description || ""}</strong></p>
+                    <hr style="margin: 2rem 0; opacity: 0.1;" />
+                    <p>${longFormContent}</p>
+                    <p style="margin-top: 3rem; font-style: italic; color: var(--clr-text-muted);">This is a globally cached article requested by EcoPulse readers.</p>
+                `;
+        } else {
+          document.getElementById("article-title").textContent =
+            "Article Not Found";
+          document.getElementById("article-content").innerHTML =
+            "<p>The requested news is not in your local cache or has expired. Please return home to fetch live news again.</p>";
+        }
+      });
+    </script>
+  </body>
+</html>

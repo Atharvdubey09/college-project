@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoPulse | Location Updates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="logo">
+          <i class="ph-fill ph-leaf"></i>
+          Eco<span>Pulse</span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="nav-external"
+            ><i class="ph ph-arrow-left"></i> Back to Mumbai News</a
+          >
+        </nav>
+        <div class="nav-actions"></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="container mt-5 mb-5 fade-in">
+        <div
+          class="feed-header"
+          style="
+            text-align: center;
+            border-bottom: none;
+            display: block;
+            padding: 4rem 1rem;
+          "
+        >
+          <h1 style="font-size: 3rem; margin-bottom: 1rem">
+            Environment Updates:
+            <span id="location-name-display" style="color: var(--clr-primary)"
+              >Loading...</span
+            >
+          </h1>
+          <p style="color: var(--clr-text-muted); font-size: 1.25rem">
+            Live environmental news, initiatives, and community articles
+            specifically gathered for this district.
+          </p>
+        </div>
+
+        <div
+          class="articles-grid"
+          id="location-articles-container"
+          style="margin-top: 2rem"
+        >
+          <!-- Javascript will inject location targeted articles here -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="logo footer-logo">
+            <i class="ph-fill ph-leaf"></i>
+            Eco<span>Pulse</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer-bottom container">
+        <p>
+          &copy; 2026 EcoPulse Media. Owner & Creator: Atharv Dubey. All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

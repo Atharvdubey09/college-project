@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoPulse | Environmental News & Updates</title>
+    <meta
+      name="description"
+      content="Stay updated with the latest environmental news, climate change updates, and sustainability reports from around the globe."
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Icons (Phosphor Icons) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="#" class="logo">
+          <i class="ph-fill ph-leaf"></i>
+          Eco<span>Pulse</span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="active" data-filter="all">Mumbai News</a>
+          <a href="#" data-filter="climate">Climate</a>
+          <a href="#" data-filter="wildlife">Wildlife</a>
+          <a href="#" data-filter="technology">Tech</a>
+          <a href="community.html" class="nav-external">Community</a>
+        </nav>
+        <div class="nav-actions">
+          <button
+            class="btn btn-outline"
+            id="btn-search"
+            style="padding: 0.5rem 1rem"
+          >
+            <i class="ph ph-magnifying-glass"></i>
+          </button>
+          <button class="btn btn-outline" id="btn-add-article">
+            <i class="ph ph-plus"></i> Add Article
+          </button>
+          <button class="btn btn-primary" id="header-subscribe-btn">
+            <i class="ph ph-envelope"></i> Contact Us
+          </button>
+          <button class="mobile-menu-btn" aria-label="Toggle menu">
+            <i class="ph ph-list"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-container">
+          <div class="hero-content glass-panel">
+            <span class="badge badge-urgent">Breaking</span>
+            <h1 class="hero-title">
+              Global Renewable Energy Capacity Hits Record High in 2026
+            </h1>
+            <p class="hero-excerpt">
+              Recent reports show an unprecedented surge in solar and wind
+              installations worldwide, pushing fossil fuels further down the
+              grid hierarchy.
+            </p>
+            <div class="hero-meta">
+              <span><i class="ph ph-clock"></i> 2 hours ago</span>
+              <span><i class="ph ph-user"></i> Sarah Jenkins</span>
+            </div>
+            <a href="#" class="btn btn-primary mt-4"
+              >Read Full Story <i class="ph ph-arrow-right"></i
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Content Area -->
+      <section class="main-content container mt-5 mb-5 layout-grid">
+        <!-- News Feed -->
+        <div class="news-feed">
+          <div class="feed-header">
+            <h2>Latest Updates</h2>
+            <div class="view-toggle">
+              <button class="active"><i class="ph ph-squares-four"></i></button>
+              <button><i class="ph ph-list-dashes"></i></button>
+            </div>
+          </div>
+
+          <div class="articles-grid" id="articles-container">
+            <!-- Article Card 1 -->
+            <article class="news-card" data-category="wildlife">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1540348705357-194452140a7b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Coral Reefs"
+                />
+                <span class="badge category-badge wildlife">Wildlife</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href="#"
+                    >New Coral Species Discovered in the Deep Pacific</a
+                  >
+                </h3>
+                <p class="card-text">
+                  Marine biologists have uncovered what appears to be a
+                  resilient new species of coral thriving at unprecedented
+                  depths.
+                </p>
+                <div class="card-meta">
+                  <span><i class="ph ph-calendar-blank"></i> Mar 10, 2026</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article Card 2 -->
+            <article class="news-card" data-category="climate">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Glacier Melting"
+                />
+                <span class="badge category-badge climate">Climate</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href="#"
+                    >Arctic Ice Shift Disrupts Traditional Migration Routes</a
+                  >
+                </h3>
+                <p class="card-text">
+                  Analysis of satellite imagery reveals unexpected structural
+                  changes in central Arctic ice flows, impacting indigenous
+                  communities.
+                </p>
+                <div class="card-meta">
+                  <span><i class="ph ph-calendar-blank"></i> Mar 09, 2026</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article Card 3 -->
+            <article class="news-card" data-category="technology">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Wind Turbines"
+                />
+                <span class="badge category-badge tech">Green Tech</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href="#"
+                    >Next-Gen Wind Turbines Promise 40% Increase in
+                    Efficiency</a
+                  >
+                </h3>
+                <p class="card-text">
+                  A breakthrough in blade aerodynamics has led to a
+                  revolutionary new turbine design currently undergoing testing.
+                </p>
+                <div class="card-meta">
+                  <span><i class="ph ph-calendar-blank"></i> Mar 08, 2026</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article Card 4 -->
+            <article class="news-card" data-category="policy">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1596423735880-5c6a1eabbfd4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Global Summit"
+                />
+                <span class="badge category-badge policy">Policy</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href="#"
+                    >G8 Nations Commit to Accelerated Carbon Reduction
+                    Targets</a
+                  >
+                </h3>
+                <p class="card-text">
+                  Following extensive negotiations in Geneva, world leaders have
+                  agreed to move net-zero timelines forward by five years.
+                </p>
+                <div class="card-meta">
+                  <span><i class="ph ph-calendar-blank"></i> Mar 07, 2026</span>
+                </div>
+              </div>
+            </article>
+            <!-- Article Card 5 -->
+            <article class="news-card" data-category="climate">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Forest Fire"
+                />
+                <span class="badge category-badge climate">Climate</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href="#"
+                    >Early Warning Systems Mitigate Wildfire Spread in
+                    California</a
+                  >
+                </h3>
+                <p class="card-text">
+                  AI-driven sensors deployed across vulnerable regions have
+                  proven highly effective in early detection during the dry
+                  season.
+                </p>
+                <div class="card-meta">
+                  <span><i class="ph ph-calendar-blank"></i> Mar 06, 2026</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Article Card 6 -->
+            <article class="news-card" data-category="technology">
+              <div class="card-img-wrapper">
+                <img
+                  src="https://images.unsplash.com/photo-1518398046578-8cca57782e17?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                  alt="Electric Vehicles"
+                />
+                <span class="badge category-badge tech">Green Tech</span>
+              </div>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href="#"
+                    >Solid-State Batteries Reach Commercial Viability</a
+                  >
+                </h3>
+                <p class="card-text">
+                  Major automakers announce the first wave of EVs featuring
+                  solid-state cells, promising longer range and faster charging.
+                </p>
+                <div class="card-meta">
+                  <span><i class="ph ph-calendar-blank"></i> Mar 05, 2026</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="load-more-container">
+            <button class="btn btn-outline" id="load-more-btn">
+              Load More News
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <!-- Trending Widget -->
+          <div class="widget">
+            <h3 class="widget-title">Trending Now</h3>
+            <ul class="trending-list">
+              <li>
+                <span class="trend-number">01</span>
+                <a href="#"
+                  >Ocean Cleanup Project Reaches Milestone in Pacific Garbage
+                  Patch</a
+                >
+              </li>
+              <li>
+                <span class="trend-number">02</span>
+                <a href="#">New EU Regulations on Microplastics Take Effect</a>
+              </li>
+              <li>
+                <span class="trend-number">03</span>
+                <a href="#"
+                  >Documentary 'Silent Spring Revisited' Wins Top Honors</a
+                >
+              </li>
+              <li>
+                <span class="trend-number">04</span>
+                <a href="#"
+                  >Rooftop Garden Subsidies Expand in Major Metropolitan
+                  Areas</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact Widget -->
+          <div
+            class="widget newsletter-widget glass-panel-dark"
+            style="
+              background: linear-gradient(135deg, var(--clr-surface), #1e293b);
+              box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            "
+          >
+            <div class="widget-icon" style="color: var(--clr-primary)">
+              <i class="ph-duotone ph-paper-plane-tilt"></i>
+            </div>
+            <h3>Get in Touch</h3>
+            <p>
+              Have a tip on a local Mumbai environmental issue? Contact us
+              directly.
+            </p>
+            <form class="newsletter-form" id="newsletter-form">
+              <div
+                class="form-group"
+                style="text-align: left; margin-bottom: 0.5rem"
+              >
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  required
+                  class="input-full"
+                  style="
+                    width: 100%;
+                    padding: 0.75rem;
+                    border-radius: 8px;
+                    border: none;
+                    background: rgba(255, 255, 255, 0.1);
+                    color: white;
+                    margin-bottom: 0.5rem;
+                  "
+                />
+                <textarea
+                  placeholder="Your Message"
+                  rows="2"
+                  required
+                  style="
+                    width: 100%;
+                    padding: 0.75rem;
+                    border-radius: 8px;
+                    border: none;
+                    background: rgba(255, 255, 255, 0.1);
+                    color: white;
+                  "
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary btn-full"
+                style="margin-top: 0"
+              >
+                Send Message <i class="ph ph-paper-plane-right"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Environment Data Widget -->
+          <div class="widget data-widget">
+            <h3 class="widget-title">Live Indicators</h3>
+            <div class="data-items">
+              <div class="data-item">
+                <div class="data-label">CO2 Level</div>
+                <div class="data-value">
+                  425.1 <span class="data-unit">ppm</span>
+                </div>
+                <div class="data-trend up">
+                  <i class="ph ph-trend-up"></i> +1.5ppm YoY
+                </div>
+              </div>
+              <div class="data-item">
+                <div class="data-label">Global Temp Anomaly</div>
+                <div class="data-value">
+                  +1.34 <span class="data-unit">°C</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-about">
+          <a href="#" class="logo footer-logo">
+            <i class="ph-fill ph-leaf"></i>
+            Eco<span>Pulse</span>
+          </a>
+          <p>
+            Dedicated to delivering accurate, timely, and impactful news
+            regarding our planet's environment, climate, and sustainable future.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter"
+              ><i class="ph-fill ph-twitter-logo"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="ph-fill ph-instagram-logo"></i
+            ></a>
+            <a href="#" aria-label="LinkedIn"
+              ><i class="ph-fill ph-linkedin-logo"></i
+            ></a>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#">Climate Change</a></li>
+            <li><a href="#">Wildlife & Biodiversity</a></li>
+            <li><a href="#">Green Technology</a></li>
+            <li><a href="#">Policy & Economics</a></li>
+            <li><a href="#">Sustainable Living</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Meet the Team</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom container">
+        <p>
+          &copy; 2026 EcoPulse Media. Owner & Creator: Atharv Dubey. All rights
+          reserved.
+        </p>
+        <div class="legal-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Add Article Modal -->
+    <div class="modal-overlay" id="add-article-modal">
+      <div class="modal-content glass-panel">
+        <div class="modal-header">
+          <h2>Submit Local News</h2>
+          <button class="close-modal-btn" aria-label="Close modal">
+            <i class="ph ph-x"></i>
+          </button>
+        </div>
+        <form id="add-article-form" class="modal-form">
+          <div class="form-group">
+            <label for="article-title">Headline / Title</label>
+            <input
+              type="text"
+              id="article-title"
+              required
+              placeholder="Enter news headline..."
+            />
+          </div>
+          <div class="form-group">
+            <label for="article-category">Category</label>
+            <select id="article-category" required>
+              <option value="climate">Climate</option>
+              <option value="wildlife">Wildlife</option>
+              <option value="technology">Green Tech</option>
+              <option value="policy">Policy</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="article-image">Image URL (Optional)</label>
+            <input
+              type="url"
+              id="article-image"
+              placeholder="https://example.com/image.jpg"
+            />
+          </div>
+          <div class="form-group">
+            <label for="article-content">Description</label>
+            <textarea
+              id="article-content"
+              rows="4"
+              required
+              placeholder="Write a brief description..."
+            ></textarea>
+          </div>
+
+          <div
+            class="form-group"
+            style="
+              flex-direction: row;
+              align-items: flex-start;
+              gap: 10px;
+              background: rgba(16, 185, 129, 0.1);
+              padding: 1rem;
+              border-radius: 8px;
+              border: 1px solid var(--clr-primary);
+            "
+          >
+            <input
+              type="checkbox"
+              id="verify-authentic"
+              required
+              style="width: auto; cursor: pointer; margin-top: 4px"
+            />
+            <label
+              for="verify-authentic"
+              style="
+                color: var(--clr-text-base);
+                font-size: 0.9rem;
+                cursor: pointer;
+                line-height: 1.4;
+              "
+              >I confirm this report is factually correct, directly related to
+              Mumbai's environment, and not promotional.</label
+            >
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-full"
+            id="btn-submit-article"
+          >
+            Post Article
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="modal-overlay" id="search-modal">
+      <div class="modal-content glass-panel" style="max-width: 600px">
+        <div class="modal-header">
+          <h2>Search Mumbai Locations</h2>
+          <button
+            class="close-modal-btn"
+            id="close-search-modal"
+            aria-label="Close modal"
+          >
+            <i class="ph ph-x"></i>
+          </button>
+        </div>
+        <div class="form-group" style="position: relative">
+          <input
+            type="text"
+            id="location-search-input"
+            placeholder="Type a Mumbai area (e.g., Andheri, Bandra)..."
+            style="
+              width: 100%;
+              padding: 1rem;
+              border-radius: var(--radius-sm);
+              border: 2px solid var(--clr-surface);
+              font-size: 1.1rem;
+              outline: none;
+              transition: border-color var(--transition-fast);
+            "
+          />
+          <i
+            class="ph ph-magnifying-glass"
+            style="
+              position: absolute;
+              right: 1rem;
+              top: 1.25rem;
+              font-size: 1.25rem;
+              color: var(--clr-text-muted);
+            "
+          ></i>
+        </div>
+        <div
+          class="search-results-container"
+          style="margin-top: 1rem; max-height: 300px; overflow-y: auto"
+        >
+          <ul
+            id="search-results-list"
+            style="
+              list-style: none;
+              padding: 0;
+              display: flex;
+              flex-direction: column;
+              gap: 0.5rem;
+            "
+          >
+            <!-- JS will inject location results here -->
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
